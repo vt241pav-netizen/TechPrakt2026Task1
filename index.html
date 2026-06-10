@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Мій трекер завдань</title>
+    <style>
+        .done {
+            text-decoration: line-through;
+            color: gray;
+        }
+        li {
+            cursor: pointer;
+            margin: 5px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>Трекер завдань</h1>
+    <input type="text" id="taskInput" placeholder="Що потрібно зробити?">
+    <button id="addBtn">➕ Додати</button>
+    <ul id="taskList"></ul>
+
+    <script>
+        const input = document.getElementById('taskInput');
+        const button = document.getElementById('addBtn');
+        const list = document.getElementById('taskList');
+
+        function addTask() {
+            const text = input.value.trim();
+            if (text === '') return;
+
+            const li = document.createElement('li');
+            li.textContent = text;
+
+            li.onclick = function() {
+                li.classList.toggle('done');
+            };
+
+            list.appendChild(li);
+            input.value = '';
+        }
+
+        button.onclick = addTask;
+        input.onkeypress = function(e) {
+            if (e.key === 'Enter') addTask();
+        };
+    </script>
+</body>
+</html>
